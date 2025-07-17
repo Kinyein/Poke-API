@@ -9,16 +9,11 @@ function App() {
   const [pokemonData, setPokemonData] = useState([]);
   const [openForm, setOpenForm] = useState(false);
 
-  const fetchPokemonData = () => {
-    getPokemon('https://pokeapi.co/api/v2/pokemon').then(response => {
-      const newPokemonList = [...pokemonData];
-      response.results?.forEach(pokemon => {
-        getPokemon(pokemon.url).then(data => {
-          newPokemonList.push(data);
-        });
-      })
-      setPokemonData(newPokemonList);
-    });
+  const fetchPokemonData = async () => {
+    const response = await getPokemon('https://pokeapi.co/api/v2/pokemon');
+    const promises = response.results?.map(pokemon => getPokemon(pokemon.url));
+    const allPokemonData = await Promise.all(promises);
+    setPokemonData(allPokemonData);
   }
 
   const openCloseForm = () => {
@@ -28,7 +23,6 @@ function App() {
   useEffect(() => {
     fetchPokemonData();
   }, [])
-
 
   return (
     <div>
