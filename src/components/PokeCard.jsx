@@ -22,7 +22,7 @@ export function PokeCard({name, sprite, abilities, stats, type, weight, height})
             {
               stats?.map((stat, index) => (
                 <li key={index}>
-                    <li>{stat.stat.name}</li>
+                    <p>{stat.stat.name}</p>
                   <ul>
                     <li>Base stat: {stat.base_stat}</li>
                     <li>Effort: {stat.effort}</li>
