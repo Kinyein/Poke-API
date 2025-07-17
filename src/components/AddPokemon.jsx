@@ -1,49 +1,57 @@
 import { useState } from "react";
+import { postPokemon } from "../services/postPokemon";
 
 export function AddPokemon({ isOpen, openCloseForm }) {
   const className = isOpen ? 'add-pokemon-form open' : 'add-pokemon-form';
   const [postResult, setPostResult] = useState({type: '', message: ''});
 
-  const postPokemon = async (event) => {
-    event.preventDefault();
-    const pokemonData = Object.fromEntries(new FormData(event.target));
-    console.log('pokemonData :', pokemonData);
-    postPokemon('http://18.116.251.176:81/api/pokemons/', pokemonData)
-      .then(response => {
-        setPostResult({type: 'success', message: 'Pokemon added successfully!'});
-        openCloseForm();
-      })
-      .catch(error => {
-        setPostResult({type: 'error', message: `Error adding pokemon: ${error.message}`});
-      });
+  const updatePostResult = (type, message) => {
+    setPostResult({type, message});
+    setTimeout(() => {
+      setPostResult({type: '', message: ''});
+    }, 3000);
+  }
+
+  const sendPokemon = async (e) => {
+    e.preventDefault();
+    
+    const pokemonData = Object.fromEntries(new FormData(e.target));
+    for (const key in pokemonData) {
+      if (!pokemonData[key]) {
+        updatePostResult('error', `El campo "${key}" no puede estar vacío.`);
+        return;
+      }
+    }
+    pokemonData.id = Math.floor(Math.random() * 10000);
+    await postPokemon('http://18.116.251.176:81/api/pokemons/', pokemonData, updatePostResult);
   }
 
   return (
-    <form className={className} onSubmit={postPokemon}>
-      <p>{postResult.message}</p>
-      <button className="closeForm" onClick={openCloseForm}>Close</button>
+    <form className={className} onSubmit={sendPokemon}>
+      { postResult.message.length > 0 && <p>{postResult.message}</p>}
+      <button type="button" className="closeForm" onClick={openCloseForm}>Close</button>
       <div className="form-field">
         <label htmlFor="name">Name</label>
-        <input required type="text" name="name"/>
+        <input  type="text" name="name"/>
       </div>
       <div className="form-field">
         <label htmlFor="base_experience">Base experience</label>
-        <input required type="number" name="base_experience"/>
+        <input  type="number" name="base_experience"/>
       </div>
       <div className="form-field">
         <label htmlFor="height">Height</label>
-        <input required type="number" name="height" />
+        <input  type="number" name="height" />
       </div>
       <div className="form-field">
         <label htmlFor="weight">Weight</label>
-        <input required type="number" name="weight"/>
+        <input  type="number" name="weight"/>
       </div>
       <div className="form-field">
         <label htmlFor="main_type">Main type</label>
-        <input required type="text" name="main_type"/>
+        <input  type="text" name="main_type"/>
       </div>
 
-      <button >Add pokemon</button>
+      <button type="submit">Add pokemon</button>
     </form>
   )
 }
