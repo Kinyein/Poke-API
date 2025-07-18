@@ -1772,10 +1772,14 @@ body:has(.add-pokemon-form.open)::before {
   width: 400px;
   max-width: 100%;
   height: auto;
-  background-color: rgb(7, 14, 34);
+  background-color: #202f41;
   border-radius: 8px;
   padding: 40px;
   z-index: 2;
+}
+
+.add-pokemon-form label {
+  font-weight: 700;
 }
 
 .add-pokemon-form input {
