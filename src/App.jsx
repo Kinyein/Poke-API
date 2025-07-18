@@ -27,14 +27,14 @@ function App() {
   return (
     <div>
       <header>
+
         <nav>
+          <h1>Pokemon and its characteristics</h1>
           <button onClick={openCloseForm}>Add pokemon</button>
         </nav>
       </header>
 
       <main>
-        <h1>Pokemon and its characteristics</h1>
-
         <div className='poke-cards'>
         {
           pokemonData?.map((pokemon, index) => (
