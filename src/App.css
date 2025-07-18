@@ -1694,7 +1694,7 @@ body > footer {
 
 .poke-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
   gap: 20px;
 
 }
@@ -1717,6 +1717,19 @@ body > footer {
 .poke-card h4 {
   color: rgb(13, 25, 58);
   font-weight: 700;
+}
+
+.poke-card details {
+  color: white;
+}
+
+.poke-card details summary, 
+.poke-card details > ul > li > p {
+  font-weight: 700;
+}
+
+.poke-card details > ul > li {
+  text-transform: capitalize;
 }
 
 body:has(.add-pokemon-form.open)::before {
