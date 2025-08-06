@@ -23,7 +23,7 @@ export function AddPokemon({ isOpen, openCloseForm }) {
       }
     }
     pokemonData.id = Math.floor(Math.random() * 10000);
-    await postPokemon('http://18.116.251.176:81/api/pokemons/', pokemonData, updatePostResult);
+    await postPokemon('', pokemonData, updatePostResult);
   }
 
   return (

@@ -1,0 +1,83 @@
+header nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 10px 0 30px;
+  flex-wrap: wrap;
+}
+header nav button {
+  margin: 0;
+}
+h1 {
+  margin: 0 0 30px;
+  line-height: 100%;
+}
+.poke-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 20px;
+  padding-bottom: 40px;
+}
+.poke-card {
+  background-color: #c4c9d1;
+  border-radius: 8px;
+  padding: 10px 20px;
+  color: #0d193a;
+  font-size: 16px;
+  font-weight: 600;
+}
+.poke-card h3 {
+  color: #0d193a;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+.poke-card h4 {
+  color: #0d193a;
+  font-weight: 700;
+}
+.poke-card details {
+  color: white;
+}
+.poke-card details summary,
+.poke-card details > ul > li > p {
+  font-weight: 700;
+}
+.poke-card details > ul > li {
+  text-transform: capitalize;
+}
+body:has(.add-pokemon-form.open)::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+.add-pokemon-form {
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  max-width: 100%;
+  height: auto;
+  background-color: #202f41;
+  border-radius: 8px;
+  padding: 40px;
+  z-index: 2;
+}
+.add-pokemon-form label {
+  font-weight: 700;
+}
+.add-pokemon-form input {
+  width: 95%;
+}
+.add-pokemon-form.open {
+  display: flex;
+}

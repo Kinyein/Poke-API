@@ -1,5 +1,4 @@
-import { useState } from "react"
-import { getPokemon } from "../services/getPokemon"
+import '../styles/pokeCards/cards.css'
 
 export function PokeCard({ name, sprite, abilities, stats, type, weight, height }) {
 
@@ -8,7 +7,6 @@ export function PokeCard({ name, sprite, abilities, stats, type, weight, height 
       <h3 className="name">{name}</h3>
       <img src={sprite} alt={name} />
       <div className="pokemon-info">
-        <h4>Abilities:</h4>
         <details>
           <summary>Abilities:</summary>
           <ul className="abilities">
@@ -19,8 +17,6 @@ export function PokeCard({ name, sprite, abilities, stats, type, weight, height 
             }
           </ul>
         </details>
-
-        <h4>Stats:</h4>
 
         <details>
           <summary>Stats:</summary>
@@ -38,8 +34,6 @@ export function PokeCard({ name, sprite, abilities, stats, type, weight, height 
             }
           </ul>
         </details>
-
-        <h4>Type:</h4>
 
         <details>
           <summary>Type:</summary>

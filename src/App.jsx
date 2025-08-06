@@ -2,12 +2,12 @@ import './App.css'
 import { useEffect, useState } from 'react';
 import { PokeCard } from './components/PokeCard';
 import { getPokemon } from './services/getPokemon';
-import { postPokemon } from './services/postPokemon';
+// import { postPokemon } from './services/postPokemon';
 import { AddPokemon } from './components/AddPokemon';
 
 function App() {
   const [pokemonData, setPokemonData] = useState([]);
-  const [openForm, setOpenForm] = useState(false);
+  // const [openForm, setOpenForm] = useState(false);
 
   const fetchPokemonData = async () => {
     const response = await getPokemon('https://pokeapi.co/api/v2/pokemon');
@@ -16,9 +16,9 @@ function App() {
     setPokemonData(allPokemonData);
   }
 
-  const openCloseForm = () => {
-    setOpenForm(!openForm);
-  }
+  // const openCloseForm = () => {
+  //   setOpenForm(!openForm);
+  // }
 
   useEffect(() => {
     fetchPokemonData();
@@ -27,17 +27,13 @@ function App() {
   return (
     <div>
       <header>
-
-        <nav>
-          <h1>Pokemon and its characteristics</h1>
-          <button onClick={openCloseForm}>Add pokemon</button>
-        </nav>
+        <h1>Pokemon and its characteristics</h1>
       </header>
 
       <main>
         <div className='poke-cards'>
         {
-          pokemonData?.map((pokemon, index) => (
+          pokemonData?.map((pokemon) => (
             <PokeCard 
               key={pokemon.name} 
               name={pokemon.name} 
@@ -51,8 +47,6 @@ function App() {
           ))
         }
         </div>
-
-        <AddPokemon isOpen={openForm} openCloseForm={openCloseForm} />
       </main>
     </div>
   )
