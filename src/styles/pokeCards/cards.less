@@ -1,3 +1,15 @@
+:root {
+  --font-size-title: 32px;
+  --poke-cards-grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+@media screen and (max-width: 400px) {
+  :root {
+    --font-size-title: 24px;
+    --poke-cards-grid-template-columns: 1fr;
+  }
+}
+
 header nav {
   display: flex;
   gap: 20px;
@@ -13,11 +25,12 @@ header nav button {
 h1 {
   margin: 0 0 30px;
   line-height: 100%;
+  font-size: var(--font-size-title);
 }
 
 .poke-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  grid-template-columns: var(--poke-cards-grid-template-columns);
   gap: 20px;
   padding-bottom: 40px;
 }
@@ -29,31 +42,37 @@ h1 {
   color: rgb(13, 25, 58);
   font-size: 16px;
   font-weight: 600;
+
+  img {
+    margin: auto;
+    display: block;
+  }
+
+  h3 {
+    color: rgb(13, 25, 58);
+    font-weight: 800;
+    text-transform: capitalize;
+  }
+
+  h4 {
+    color: rgb(13, 25, 58);
+    font-weight: 700;
+  }
+  
+  details {
+    color: white;
+  }
+  
+  details summary, 
+  details > ul > li > p {
+    font-weight: 700;
+  }
+  
+  details > ul > li {
+    text-transform: capitalize;
+  }
 }
 
-.poke-card h3 {
-  color: rgb(13, 25, 58);
-  font-weight: 800;
-  text-transform: capitalize;
-}
-
-.poke-card h4 {
-  color: rgb(13, 25, 58);
-  font-weight: 700;
-}
-
-.poke-card details {
-  color: white;
-}
-
-.poke-card details summary, 
-.poke-card details > ul > li > p {
-  font-weight: 700;
-}
-
-.poke-card details > ul > li {
-  text-transform: capitalize;
-}
 
 body:has(.add-pokemon-form.open)::before {
   content: '';
